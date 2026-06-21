@@ -1,0 +1,120 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: fraud-guard-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: sJRCvLV6PDujoQocnsQxkJY7NRgkcBuD
+      POSTGRES_DB: fraudguard_db
+    ports:
+      - "5432:5432"
+    command: ["postgres", "-c", "wal_level=logical", "-c", "max_wal_senders=4", "-c", "max_replication_slots=4"]
+    volumes:
+      - ../../init-scripts:/docker-entrypoint-initdb.d
+      - ../../temp/postgres:/var/lib/postgresql
+
+  rabbitmq:
+    image: rabbitmq:management
+    container_name: fraud-guard-rabbitmq
+    restart: always
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    volumes:
+      - ../../temp/rabbitmq:/var/lib/rabbitmq
+
+  debezium-server:
+    image: debezium/server:2.7.3.Final
+    container_name: fraud-guard-debezium
+    restart: always
+    volumes:
+      - ../../debezium-conf:/debezium/conf
+      - ../../temp/debezium/data:/debezium/data
+    depends_on:
+      - postgres
+      - rabbitmq
+
+  mongodb:
+    image: mongo:latest
+    container_name: fraud-guard-mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: A8voMRLWmJ8GmtaHMnstYJL4JuiCZ96t
+      MONGO_INITDB_DATABASE: FraudRiskAnalysis
+    ports:
+      - "27017:27017"
+    volumes:
+      - ../../temp/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+
+  redis:
+    image: redis:latest
+    container_name: fraud-guard-redis
+    restart: always
+    environment:
+      - REDIS_ARGS="--appendonly yes"
+    ports:
+      - "6379:6379"
+    volumes:
+      - ../../temp/redis/data:/data
+
+  redis-insight:
+    image: redis/redisinsight:latest
+    container_name: fraud-guard-redis-insight
+    restart: always
+    ports:
+      - "5540:5540"
+    volumes:
+      - ../../temp/redis-insight:/data
+
+  api-gateway:
+    container_name: fraud-guard-api-gateway
+    restart: always
+    build: 
+      context: ../../
+      dockerfile: src/FraudGuard.Gateway.API/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    ports:
+      - "5098:80"
+      - "7086:443"
+
+  account-service:
+    container_name: fraud-guard-account-service
+    restart: always
+    build: 
+      context: ../../
+      dockerfile: src/Services/AccountService/FraudGuard.Account.API/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    ports:
+      - "5006:80"
+      - "7019:443"
+
+  transaction-service:
+    container_name: fraud-guard-transaction-service
+    restart: always
+    build: 
+      context: ../../
+      dockerfile: src/Services/TransactionService/FraudGuard.Transaction.API/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    ports:
+      - "5027:80"
+      - "7234:443"
+
+  risk-analysis-service:
+    container_name: fraud-guard-risk-analysis-service
+    restart: always
+    build: 
+      context: ../../
+      dockerfile: src/Services/FraudRiskService/FraudGuard.Risk.API/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    ports:
+      - "5280:80"
+      - "7053:443"

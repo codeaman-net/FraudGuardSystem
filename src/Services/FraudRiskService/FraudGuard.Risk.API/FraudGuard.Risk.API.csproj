@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac" Version="9.1.0" />
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="11.0.0" />
+    <PackageReference Include="FastEndpoints" Version="8.1.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.9" />
+    <PackageReference Include="Rebus" Version="8.9.2" />
+    <PackageReference Include="Rebus.Autofac" Version="9.0.0" />
+    <PackageReference Include="Rebus.RabbitMq" Version="10.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../FraudGuard.Risk.Application/FraudGuard.Risk.Application.csproj" />
+    <ProjectReference Include="../FraudGuard.Risk.Domain/FraudGuard.Risk.Domain.csproj" />
+    <ProjectReference Include="../FraudGuard.Risk.Infrastructure/FraudGuard.Risk.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

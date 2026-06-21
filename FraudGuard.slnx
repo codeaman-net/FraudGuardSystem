@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FraudGuard.Gateway.API/FraudGuard.Gateway.API.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/AccountService/">
+    <Project Path="src/Services/AccountService/FraudGuard.Account.API/FraudGuard.Account.API.csproj" />
+    <Project Path="src/Services/AccountService/FraudGuard.Account.Application/FraudGuard.Account.Application.csproj" />
+    <Project Path="src/Services/AccountService/FraudGuard.Account.Domain/FraudGuard.Account.Domain.csproj" />
+    <Project Path="src/Services/AccountService/FraudGuard.Account.Infrastructure/FraudGuard.Account.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/FraudRiskService/">
+    <Project Path="src/Services/FraudRiskService/FraudGuard.Risk.API/FraudGuard.Risk.API.csproj" />
+    <Project Path="src/Services/FraudRiskService/FraudGuard.Risk.Application/FraudGuard.Risk.Application.csproj" />
+    <Project Path="src/Services/FraudRiskService/FraudGuard.Risk.Domain/FraudGuard.Risk.Domain.csproj" />
+    <Project Path="src/Services/FraudRiskService/FraudGuard.Risk.Infrastructure/FraudGuard.Risk.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/TransactionService/">
+    <Project Path="src/Services/TransactionService/FraudGuard.Transaction.API/FraudGuard.Transaction.API.csproj" />
+    <Project Path="src/Services/TransactionService/FraudGuard.Transaction.Application/FraudGuard.Transaction.Application.csproj" />
+    <Project Path="src/Services/TransactionService/FraudGuard.Transaction.Domain/FraudGuard.Transaction.Domain.csproj" />
+    <Project Path="src/Services/TransactionService/FraudGuard.Transaction.Infrastructure/FraudGuard.Transaction.Infrastructure.csproj" />
+  </Folder>
+</Solution>

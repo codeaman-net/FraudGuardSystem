@@ -1,0 +1,189 @@
+{
+    "GlobalConfiguration": {
+        "BaseUrl": "https://api-gateway.docker.orb.local"
+    },
+    "Routes": [
+        {
+            "UpstreamHttpMethod": [
+                "GET"
+            ],
+            "UpstreamPathTemplate": "/gateway/account/{id}",
+            "DownstreamPathTemplate": "/account/{id}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "account-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "GET"
+            ],
+            "UpstreamPathTemplate": "/gateway/account/list",
+            "DownstreamPathTemplate": "/account/list",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "account-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "PUT"
+            ],
+            "UpstreamPathTemplate": "/gateway/account/new",
+            "DownstreamPathTemplate": "/account/new",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "account-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "PATCH"
+            ],
+            "UpstreamPathTemplate": "/gateway/account/credit/{id}",
+            "DownstreamPathTemplate": "/account/credit/{id}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "account-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "PATCH"
+            ],
+            "UpstreamPathTemplate": "/gateway/account/debit/{id}",
+            "DownstreamPathTemplate": "/account/debit/{id}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "account-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "PATCH"
+            ],
+            "UpstreamPathTemplate": "/gateway/account/status/{id}",
+            "DownstreamPathTemplate": "/account/status/{id}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "account-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "GET"
+            ],
+            "UpstreamPathTemplate": "/gateway/transaction/{id}",
+            "DownstreamPathTemplate": "/transaction/{id}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "transaction-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "GET"
+            ],
+            "UpstreamPathTemplate": "/gateway/transaction/list",
+            "DownstreamPathTemplate": "/transaction/list",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "transaction-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "PUT"
+            ],
+            "UpstreamPathTemplate": "/gateway/transaction/new",
+            "DownstreamPathTemplate": "/transaction/new",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "transaction-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "PATCH"
+            ],
+            "UpstreamPathTemplate": "/gateway/transaction/status/{id}",
+            "DownstreamPathTemplate": "/transaction/status/{id}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "transaction-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "GET"
+            ],
+            "UpstreamPathTemplate": "/gateway/analysis/{transactionId}",
+            "DownstreamPathTemplate": "/analysis/{transactionId}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "risk-analysis-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "GET"
+            ],
+            "UpstreamPathTemplate": "/gateway/analysis/list",
+            "DownstreamPathTemplate": "/analysis/list",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "risk-analysis-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        },
+        {
+            "UpstreamHttpMethod": [
+                "PATCH"
+            ],
+            "UpstreamPathTemplate": "/gateway/analysis/status/{transactionId}",
+            "DownstreamPathTemplate": "/analysis/status/{transactionId}",
+            "DownstreamScheme": "https",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "risk-analysis-service.docker.orb.local",
+                    "Port": 443
+                }
+            ]
+        }
+    ]
+}
